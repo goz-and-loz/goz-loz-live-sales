@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14683F">
+<title>جوز ولوز | مبيعات لايف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EC; --cream2:#F5EEDC;
+    --green:#14683F; --green-dark:#0E4A2C; --green-soft:#E7F1EA;
+    --gold:#C9A227; --gold-soft:#F6ECCB;
+    --ink:#1B2A22; --muted:#6C7B71; --line:#EAE1CC;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Baloo Bhaijaan 2',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    background:
+      radial-gradient(1200px 400px at 100% -10%, #F1E7CB 0%, rgba(241,231,203,0) 60%),
+      radial-gradient(900px 380px at 0% 0%, #E7F1EA 0%, rgba(231,241,234,0) 55%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:32px;
+  }
+  .wrap{max-width:540px;margin:0 auto;padding:0 14px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:linear-gradient(180deg,var(--green) 0%, var(--green-dark) 100%);
+    color:#fff;padding:10px 0 12px;
+    box-shadow:0 6px 18px rgba(14,74,44,.18);
+    border-radius:0 0 20px 20px;
+  }
+  .top{display:flex;align-items:center;gap:10px}
+  .mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:12px;
+    background:linear-gradient(160deg,#1B7A4B,#0E4A2C);
+    border:1.5px solid rgba(201,162,39,.85);
+    display:grid;place-items:center;
+  }
+  .mark svg{width:22px;height:22px;display:block}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:16px;font-weight:800;letter-spacing:.2px}
+  .brand span{font-size:11px;color:#CDE3D6;font-weight:500}
+  .live{
+    margin-inline-start:auto;display:flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#5BE59B;box-shadow:0 0 0 0 rgba(91,229,155,.7);animation:pulse 1.8s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(91,229,155,.65)}
+    70%{box-shadow:0 0 0 9px rgba(91,229,155,0)}
+    100%{box-shadow:0 0 0 0 rgba(91,229,155,0)}
+  }
+
+  /* ---------- demo banner ---------- */
+  .banner{
+    margin:12px 0 0;background:var(--gold-soft);border:1px solid #E8D79A;
+    color:#6B5311;border-radius:14px;padding:9px 12px;font-size:11.5px;line-height:1.6;font-weight:500;
+    display:flex;gap:8px;align-items:flex-start;
+  }
+  .banner .tag{
+    flex:0 0 auto;background:#C9A227;color:#fff;font-size:10px;font-weight:700;
+    padding:2px 7px;border-radius:999px;margin-top:1px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    margin-top:12px;background:var(--card);border-radius:22px;padding:16px 16px 12px;
+    border:1px solid var(--line);box-shadow:0 10px 30px rgba(27,42,34,.07);
+    position:relative;overflow:hidden;
+  }
+  .hero:before{
+    content:"";position:absolute;inset:0 0 auto 0;height:4px;
+    background:linear-gradient(90deg,var(--green),var(--gold),var(--green));
+    opacity:.9;
+  }
+  .hero .cap{display:flex;align-items:baseline;gap:8px;color:var(--muted);font-size:13px;font-weight:600}
+  .hero .cap em{font-style:normal;font-size:11px;color:#9AA79E}
+  .amount{display:flex;align-items:flex-start;gap:6px;margin-top:2px}
+  .amount .num{
+    font-size:clamp(46px,15vw,66px);font-weight:800;line-height:1;color:var(--green);
+    letter-spacing:-1px;font-variant-numeric:tabular-nums;
+  }
+  .amount .cur{font-size:16px;font-weight:700;color:var(--gold);margin-top:10px}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;
+    border-top:1px dashed var(--line);padding-top:12px;
+  }
+  .stats div{text-align:center}
+  .stats b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
+  .stats span{font-size:10.5px;color:var(--muted);font-weight:600}
+  .sync{
+    display:flex;align-items:center;gap:8px;margin-top:12px;
+    background:var(--green-soft);border-radius:12px;padding:7px 10px;
+    font-size:11px;color:#2C5B43;font-weight:600;
+  }
+  .sync .ring{
+    width:14px;height:14px;border-radius:50%;
+    border:2px solid #B9D8C7;border-top-color:var(--green);
+    animation:spin 1s linear infinite;flex:0 0 14px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sync button{
+    margin-inline-start:auto;border:0;background:#fff;color:var(--green);
+    font-family:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
+    box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;
+  }
+  .sync button:active{transform:scale(.97)}
+
+  /* ---------- chart ---------- */
+  .panel{
+    margin-top:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:14px;box-shadow:0 8px 22px rgba(27,42,34,.05);
+  }
+  .panel h2{
+    margin:0 0 2px;font-size:13px;font-weight:800;color:var(--ink);
+    display:flex;align-items:center;gap:7px;
+  }
+  .panel h2 i{
+    width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;
+  }
+  .panel .sub{font-size:10.5px;color:var(--muted);font-weight:500;margin-bottom:10px}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:88px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+  .bar .v{font-size:9.5px;font-weight:700;color:var(--muted)}
+  .bar .stick{
+    width:100%;border-radius:7px 7px 3px 3px;
+    background:linear-gradient(180deg,#1B7A4B,#14683F);min-height:6px;
+    transition:height .5s ease;
+  }
+  .bar.today .stick{background:linear-gradient(180deg,#E0B93C,var(--gold))}
+  .bar .l{font-size:9.5px;color:var(--muted);font-weight:600}
+
+  /* ---------- feed ---------- */
+  .feed-head{display:flex;align-items:center;gap:8px;margin:16px 2px 8px}
+  .feed-head h2{margin:0;font-size:14px;font-weight:800}
+  .feed-head .hint{font-size:10.5px;color:var(--muted);font-weight:500;margin-inline-start:auto;text-align:left}
+  ul.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  li.sale{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:11px 13px;display:flex;align-items:center;gap:10px;
+    box-shadow:0 4px 14px rgba(27,42,34,.045);
+  }
+  li.sale.new{
+    animation:pop .55s cubic-bezier(.2,.9,.25,1.2) both;
+    border-color:#E3C766;box-shadow:0 8px 22px rgba(201,162,39,.28);
+  }
+  @keyframes pop{
+    0%{opacity:0;transform:translateY(-14px) scale(.97)}
+    100%{opacity:1;transform:none}
+  }
+  .sale .right{flex:1;min-width:0}
+  .sale .row1{display:flex;align-items:center;gap:6px}
+  .sale .amt{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+  .sale .amt small{font-size:11px;font-weight:700;color:var(--gold)}
+  .sale .new-chip{
+    font-size:9.5px;font-weight:800;color:#fff;background:var(--gold);
+    padding:1px 6px;border-radius:999px;
+  }
+  .sale .items{
+    font-size:11.5px;color:#4A5A50;margin-top:2px;font-weight:500;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .sale .meta{font-size:10px;color:#96A29A;margin-top:2px;font-weight:500}
+  .sale .time{
+    flex:0 0 auto;text-align:center;background:var(--cream2);border-radius:11px;
+    padding:6px 8px;min-width:58px;
+  }
+  .sale .time b{display:block;font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .sale .time span{display:block;font-size:9px;color:var(--muted);font-weight:600;margin-top:1px}
+  .sale .time.live{background:var(--green-soft)}
+  .sale .time.live b{color:var(--green)}
+
+  /* floating +amount */
+  .float{
+    position:fixed;left:50%;bottom:88px;transform:translateX(-50%);
+    background:var(--green);color:#fff;font-weight:800;font-size:14px;
+    padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(20,104,63,.35);
+    opacity:0;pointer-events:none;z-index:60;
+  }
+  .float.go{animation:rise 2.2s ease forwards}
+  @keyframes rise{
+    0%{opacity:0;transform:translate(-50%,14px) scale(.9)}
+    18%{opacity:1;transform:translate(-50%,0) scale(1)}
+    75%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-26px) scale(1)}
+  }
+
+  /* ---------- how it works ---------- */
+  .how{margin-top:18px}
+  .how h2{font-size:14px;font-weight:800;margin:0 2px 8px}
+  .how .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:8px;
+  }
+  .how .card b{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+  .how .card b em{
+    font-style:normal;flex:0 0 20px;width:20px;height:20px;border-radius:6px;
+    background:var(--green-soft);color:var(--green);font-size:11px;display:grid;place-items:center;font-weight:800;
+  }
+  .how .card p{margin:5px 0 0;font-size:11.5px;line-height:1.75;color:#4E5D54;font-weight:500}
+  .how .warn{border-color:#E8D79A;background:#FFFCF2}
+  .how .warn b em{background:var(--gold-soft);color:#8A6D14}
+  .phase{display:flex;gap:8px;margin-top:10px}
+  .phase div{
+    flex:1;background:var(--green);color:#fff;border-radius:14px;padding:10px 11px;
+  }
+  .phase div.two{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .phase small{display:block;font-size:9.5px;opacity:.8;font-weight:700;margin-bottom:2px}
+  .phase strong{display:block;font-size:11.5px;font-weight:800;line-height:1.5}
+  footer{
+    margin-top:18px;text-align:center;font-size:10px;color:#96A29A;font-weight:600;line-height:1.8;
+  }
+  footer b{color:var(--green)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" stroke="#C9A227" stroke-width="1.4"/>
+        <path d="M12 7.5c2.2 0 3.6 1.4 3.6 3.2 0 2.3-2 3.6-3.6 5-1.6-1.4-3.6-2.7-3.6-5C8.4 8.9 9.8 7.5 12 7.5Z" fill="#FBF7EC"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <b>جوز ولوز</b>
+      <span>لوحة المبيعات اللايف</span>
+    </div>
+    <div class="live"><i class="dot"></i> مباشر</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="banner">
+    <span class="tag">ديمو</span>
+    <span>دي نسخة تجريبية تشوف فيها الشكل: الأرقام من شيت <b>«Goz &amp; Loz Products»</b>، والبيوع اللي هتظهر لوحدها كل شوية <b>تجريبية</b> مش حقيقية.</span>
+  </div>
+
+  <section class="hero">
+    <div class="cap">مبيعات النهاردة <em id="heroDate"></em></div>
+    <div class="amount">
+      <span class="num" id="total">0</span>
+      <span class="cur">ج.م</span>
+    </div>
+    <div class="stats">
+      <div><b id="count">0</b><span>أوردر</span></div>
+      <div><b id="avg">0</b><span>متوسط الأوردر</span></div>
+      <div><b id="last">—</b><span>آخر بيعة</span></div>
+    </div>
+    <div class="sync">
+      <i class="ring"></i>
+      <span>بيتحدّث كل <b id="pollS">30</b> ثانية · آخر تحديث قبل <b id="ago">0</b> ث</span>
+      <button id="refresh" type="button">تحديث</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><i></i> آخر ٧ أيام فيها مبيعات</h2>
+    <div class="sub">من شيت المبيعات — الأيام اللي مافيهاش أوردرات مش محسوبة</div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <div class="feed-head">
+    <h2>البيوع أول ما تحصل</h2>
+    <span class="hint">استنى شوية… أول بيعة تجريبية هتظهر لوحدها</span>
+  </div>
+  <ul class="feed" id="feed"></ul>
+
+  <section class="how">
+    <h2>إزاي ده يبقى حقيقي؟</h2>
+
+    <div class="card">
+      <b><em>١</em> الموقع بيسأل الشيت</b>
+      <p>جوجل شيت مابيبعتش إشعارات لوحده. الموقع بيسأل الشيت كل فترة: «فيه أوردر جديد؟» ولو لقى، بيظهره على طول. الشيت بتاعك بيتقري بس — مفيش أي كتابة أو تعديل فيه.</p>
+    </div>
+
+    <div class="card warn">
+      <b><em>٢</em> كل ثانية؟ مش ممكن</b>
+      <p>جوجل بيحدد عدد القراءات في الدقيقة، والشيت نفسه بياخد وقت يرد. أسرع حاجة معقولة: <b>كل ٣٠ ثانية</b> — يعني البيعة تظهر في خلال ٣٠ ثانية بالكتير، ومش كل ثانية.</p>
+    </div>
+
+    <div class="card warn">
+      <b><em>٣</em> الساعة والدقيقة</b>
+      <p>شيتك بيسجّل <b>تاريخ</b> الأوردر بس، من غير ساعة. فالصفحة دي بتعرض وقت <b>ما شافت</b> البيعة. عشان يبقى عندك الساعة والدقيقة الحقيقية، محتاج سطر في Apps Script يسجّل الوقت لحظة إنشاء الأوردر.</p>
+    </div>
+
+    <div class="card">
+      <b><em>٤</em> الإرسال اللحظي (أقل من ثانية)</b>
+      <p>ده محتاج Apps Script يشتغل أول ما الأوردر يتكتب ويبعت الحدث للموقع فورًا — بدل ما الموقع يسأل. ساعتها البيعة تظهر في نفس اللحظة، وتقدر كمان تطلع صوت أو إشعار على الموبايل.</p>
+    </div>
+
+    <div class="phase">
+      <div><small>المرحلة ١ — نهار واحد</small><strong>قراءة من الشيت + تحديث كل ٣٠ ثانية</strong></div>
+      <div class="two"><small>المرحلة ٢ — بعدها</small><strong>Apps Script يبعت الحدث → ظهور فوري</strong></div>
+    </div>
+  </section>
+
+  <footer>
+    قراءة بس من شيت <b>Goz &amp; Loz Products</b> · من غير أي تعديل<br>
+    جوز ولوز للعطارة · <span id="footDate"></span>
+  </footer>
+</div>
+
+<div class="float" id="float"></div>
+
+<script>
+const DATA = {"today": "26/12/2026", "days": [{"d": "13/12", "v": 100, "n": 1}, {"d": "15/12", "v": 45, "n": 2}, {"d": "17/12", "v": 155, "n": 2}, {"d": "19/12", "v": 130, "n": 2}, {"d": "21/12", "v": 215, "n": 3}, {"d": "23/12", "v": 50, "n": 1}, {"d": "26/12", "v": 100, "n": 1}], "feed": [{"d": "26/12/2026", "code": "GL-20261226-0001", "area": "بهتيم", "total": 100, "status": "🆕 جديد", "items": ["بن مخصوص فاتح محوج × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "23/12/2026", "code": "GL-20261223-0001", "area": "بهتيم", "total": 50, "status": "💰 تم التحصيل", "items": ["كاكاو غامق اسباني بيور × 2"], "pay": "نقدي", "paid": "مدفوع"}, {"d": "21/12/2026", "code": "GL-20261221-0003", "area": "مسطرد", "total": 70, "status": "🆕 جديد", "items": ["فلفل اسود بيور ناعم × 2", "كمون ناعم × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "21/12/2026", "code": "GL-20261221-0002", "area": "مسطرد", "total": 45, "status": "🆕 جديد", "items": ["كمون ناعم × 1", "فلفل اسود بيور ناعم × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "21/12/2026", "code": "GL-20261221-0001", "area": "طنطا", "total": 100, "status": "💰 تم التحصيل", "items": ["بن مخصوص فاتح محوج × 1"], "pay": "نقدي", "paid": "مدفوع"}, {"d": "19/12/2026", "code": "GL-20261219-0002", "area": "مسطرد", "total": 70, "status": "🏠 تم التوصيل", "items": ["سبع بهارات بيور × 2", "بهارات تندوري × 1", "تتبيلة المشويات × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "19/12/2026", "code": "GL-20261219-0001", "area": "مسطرد", "total": 60, "status": "🏠 تم التوصيل", "items": ["تتبيلة الفاهيتا × 1", "تتبيلة كفتة الحاتي × 1", "تتبيلة المشويات × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "17/12/2026", "code": "GL-20261217-0002", "area": "بهتيم", "total": 55, "status": "🏠 تم التوصيل", "items": ["سحلب مور بيور × 1", "حلبة مغات × 1"], "pay": "نقدي", "paid": "مدفوع"}, {"d": "17/12/2026", "code": "GL-20261217-0001", "area": "بهتيم", "total": 100, "status": "🏠 تم التوصيل", "items": ["بن مخصوص فاتح محوج × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "15/12/2026", "code": "GL-20261215-0003", "area": "مسطرد", "total": 20, "status": "🏠 تم التوصيل", "items": ["حلبة حصى × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "15/12/2026", "code": "GL-20261215-0001", "area": "بهتيم", "total": 25, "status": "🏠 تم التوصيل", "items": ["فلفل اسود ناعم × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "13/12/2026", "code": "GL-20261213-0001", "area": "بهتيم", "total": 100, "status": "🏠 تم التوصيل", "items": ["بن مخصوص فاتح محوج × 1"], "pay": "نقدي", "paid": "غير مدفوع"}, {"d": "12/12/2026", "code": "GL-20261212-0009", "area": "طنطا", "total": 100, "status": "💰 تم التحصيل", "items": ["بن مخصوص فاتح محوج × 1"], "pay": "Instapay", "paid": "مدفوع"}, {"d": "12/12/2026", "code": "GL-20261212-0007", "area": "طنطا", "total": 50, "status": "💰 تم التحصيل", "items": ["فنكوش الوان × 2", "سحلب مور بيور × 1"], "pay": "Instapay", "paid": "مدفوع"}, {"d": "12/12/2026", "code": "GL-20261212-0006", "area": "بهتيم", "total": 40, "status": "💰 تم التحصيل", "items": ["جنزبيل بيور × 2"], "pay": "نقدي", "paid": "مدفوع"}, {"d": "11/12/2026", "code": "GL-20261211-0001", "area": "شبرا الخيمة (الشارع الجديد)", "total": 265, "status": "💰 تم التحصيل", "items": ["توم بودر بيور × 2", "كمون ناعم × 2", "بصل بودر بيور × 2", "ببريكا صيني بيور × 2", "جنزبيل بيور × 2", "كركم بيور × 2", "كزبرة ناعمه × 2", "قرفه سيجار بيور × 1", "قرفه ناعمه بيور نمرة 1 × 1"], "pay": "Instapay", "paid": "مدفوع"}], "catalog": [{"n": "بن مخصوص فاتح محوج", "p": 100}, {"n": "كمون ناعم", "p": 20}, {"n": "كاكاو غامق اسباني بيور", "p": 25}, {"n": "سبع بهارات بيور", "p": 15}, {"n": "بهارات فراخ بيور", "p": 15}, {"n": "بهارات لحمة بيور", "p": 15}, {"n": "ورق لورا نمرة 1", "p": 15}, {"n": "شطه ناعمه بيور", "p": 15}, {"n": "دبس رمان", "p": 40}, {"n": "عسل بالمكسرات", "p": 120}, {"n": "قرفه ناعمه بيور", "p": 15}, {"n": "بهارات سمك بيور", "p": 15}]};
+const POLL_SECONDS = 30;
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const money = (n) => Math.round(n).toLocaleString('en-US');
+const pad = (n) => String(n).padStart(2, '0');
+const clock = (d) => {
+  let h = d.getHours(), m = pad(d.getMinutes());
+  const ampm = h < 12 ? 'ص' : 'م';
+  let hh = h % 12; if (hh === 0) hh = 12;
+  return hh + ':' + m + ' ' + ampm;
+};
+
+/* ---------- state ---------- */
+let sales = DATA.feed.map(s => ({
+  date: s.d, code: s.code, total: s.total, items: s.items,
+  area: s.area, status: s.status, pay: s.pay,
+  at: null, live: false
+}));
+let todayKey = DATA.today;
+let nextCode = (function(){
+  const last = DATA.feed[0] && DATA.feed[0].code || 'GL-00000000-0000';
+  const n = parseInt(last.split('-')[2] || '0', 10);
+  return n + 1;
+})();
+let ago = 0;
+let pending = null;
+
+/* ---------- chart ---------- */
+function drawChart(){
+  const bars = $('bars');
+  const max = Math.max.apply(null, DATA.days.map(d => d.v).concat([1]));
+  bars.innerHTML = DATA.days.map(d => {
+    const h = Math.max(6, Math.round((d.v / max) * 66));
+    const isToday = d.d === DATA.today.slice(0,5);
+    return '<div class="bar' + (isToday ? ' today' : '') + '">' +
+             '<div class="v">' + money(d.v) + '</div>' +
+             '<div class="stick" style="height:' + h + 'px"></div>' +
+             '<div class="l">' + d.d + '</div>' +
+           '</div>';
+  }).join('');
+}
+
+/* ---------- feed ---------- */
+function saleHTML(s, isNew){
+  const t = s.live
+    ? '<div class="time live"><b>' + s.clock + '</b><span>لحظة الرصد</span></div>'
+    : '<div class="time"><b>' + s.date.slice(0,5) + '</b><span>تاريخ الأوردر</span></div>';
+  return '<li class="sale' + (isNew ? ' new' : '') + '">' +
+      t +
+      '<div class="right">' +
+        '<div class="row1">' +
+          '<span class="amt">' + money(s.total) + ' <small>ج.م</small></span>' +
+          (isNew ? '<span class="new-chip">جديد</span>' : '') +
+        '</div>' +
+        '<div class="items">' + s.items.join(' · ') + '</div>' +
+        '<div class="meta">' + s.code + ' · ' + s.area + ' · ' + s.pay + '</div>' +
+      '</div>' +
+    '</li>';
+}
+
+function renderFeed(){
+  $('feed').innerHTML = sales.slice(0, 14).map(s => saleHTML(s, false)).join('');
+}
+
+/* ---------- totals ---------- */
+function todaySales(){
+  return sales.filter(s => s.live || s.date === todayKey);
+}
+let shownTotal = null;
+function animateTotal(to){
+  const el = $('total');
+  const from = shownTotal === null ? 0 : shownTotal;
+  shownTotal = to;
+  const t0 = performance.now(), dur = 700;
+  function step(t){
+    const p = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = money(from + (to - from) * e);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderStats(){
+  const list = todaySales();
+  const total = list.reduce((a, s) => a + s.total, 0);
+  const count = list.length;
+  animateTotal(total);
+  $('count').textContent = count;
+  $('avg').textContent = count ? money(total / count) : 0;
+  const lastLive = sales.filter(s => s.live)[0];
+  $('last').textContent = lastLive ? lastLive.clock : (sales[0] ? sales[0].date.slice(0,5) : '—');
+  $('heroDate').textContent = todayKey;
+}
+
+/* ---------- demo: a sale arrives ---------- */
+function makeDemoSale(){
+  const cat = DATA.catalog;
+  const n = 1 + Math.floor(Math.random() * 3);
+  const picked = [];
+  const used = {};
+  while (picked.length < n){
+    const i = Math.floor(Math.random() * cat.length);
+    if (used[i]) continue;
+    used[i] = 1;
+    const qty = Math.random() < 0.25 ? 2 : 1;
+    picked.push({ n: cat[i].n, p: cat[i].p, q: qty });
+  }
+  const total = picked.reduce((a, p) => a + p.p * p.q, 0);
+  const areas = ['مسطرد', 'بهتيم', 'شبرا الخيمة', 'المطرية', 'طنطا'];
+  const now = new Date();
+  return {
+    date: todayKey,
+    code: 'GL-' + todayKey.split('/').reverse().join('') + '-' + String(nextCode++).padStart(4, '0'),
+    total: total,
+    items: picked.map(p => p.n + ' × ' + p.q),
+    area: areas[Math.floor(Math.random() * areas.length)],
+    status: '🆕 جديد',
+    pay: Math.random() < 0.15 ? 'فودافون كاش' : 'نقدي',
+    at: now, clock: clock(now), live: true
+  };
+}
+
+function reveal(sale){
+  sales.unshift(sale);
+  const li = document.createElement('li');
+  li.className = 'sale new';
+  li.innerHTML = saleHTML(sale, true).replace(/^<li[^>]*>|<\/li>$/g, '');
+  const feed = $('feed');
+  feed.insertBefore(li, feed.firstChild);
+  while (feed.children.length > 14) feed.removeChild(feed.lastChild);
+  renderStats();
+
+  const f = $('float');
+  f.textContent = '+' + money(sale.total) + ' ج.م';
+  f.classList.remove('go');
+  void f.offsetWidth;
+  f.classList.add('go');
+}
+
+/* ---------- polling ---------- */
+function poll(){
+  ago = 0;
+  if (pending && Date.now() >= pending){
+    reveal(makeDemoSale());
+    pending = Date.now() + (26000 + Math.random() * 34000);
+  }
+}
+
+function tick(){
+  if (document.hidden) return;
+  ago++;
+  $('ago').textContent = ago;
+  if (ago >= POLL_SECONDS) poll();
+}
+
+/* ---------- boot ---------- */
+drawChart();
+renderFeed();
+renderStats();
+$('pollS').textContent = POLL_SECONDS;
+$('footDate').textContent = 'آخر بيانات من الشيت: ' + DATA.today;
+pending = Date.now() + POLL_SECONDS * 1000;   /* أول بيعة تجريبية بعد أول تحديث */
+setInterval(tick, 1000);
+
+$('refresh').addEventListener('click', () => {
+  ago = 0;
+  $('ago').textContent = 0;
+  if (Date.now() >= pending){
+    reveal(makeDemoSale());
+    pending = Date.now() + (26000 + Math.random() * 34000);
+  }
+});
+</script>
+</body>
+</html>
