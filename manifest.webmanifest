@@ -1,0 +1,20 @@
+{
+  "name": "جوز ولوز | مبيعات لايف",
+  "short_name": "جوز ولوز",
+  "description": "لوحة مبيعات حية من شيت جوز ولوز — آخر البيوعات لحظة بلحظة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FBF7EC",
+  "theme_color": "#0E4A2C",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
