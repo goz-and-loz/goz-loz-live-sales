@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E4A2C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جوز ولوز">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>جوز ولوز | مبيعات لايف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EC; --cream2:#F4ECDA;
+    --green:#14683F; --green-dark:#0E4A2C; --green-deep:#0A3A22; --green-soft:#E7F1EA;
+    --gold:#C9A227; --gold-soft:#F7EDCD; --gold-bright:#E3BE45;
+    --ink:#16241C; --muted:#6C7B71; --line:#E9E0CB; --card:#fff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:'Baloo Bhaijaan 2',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 420px at 100% -8%, #F2E8CB 0%, rgba(242,232,203,0) 62%),
+      radial-gradient(900px 400px at -10% 4%, #E8F2EB 0%, rgba(232,242,235,0) 58%),
+      var(--cream);
+    min-height:100vh;padding-bottom:30px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 13px}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);
+    color:#fff;padding:9px 0 11px;border-radius:0 0 18px 18px;
+    box-shadow:0 8px 22px rgba(10,58,34,.22);
+  }
+  .top{display:flex;align-items:center;gap:10px}
+  .mark{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:rgba(255,255,255,.1);
+    border:1.4px solid rgba(201,162,39,.85);display:grid;place-items:center}
+  .mark svg{width:21px;height:21px;display:block}
+  .brand{display:flex;flex-direction:column;line-height:1.12}
+  .brand b{font-size:15.5px;font-weight:800}
+  .brand span{font-size:10.5px;color:#C9DFD2;font-weight:500}
+  .live{margin-inline-start:auto;display:flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .dot{width:7px;height:7px;border-radius:50%;background:#5BE59B;animation:pulse 1.9s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,229,155,.65)}70%{box-shadow:0 0 0 9px rgba(91,229,155,0)}100%{box-shadow:0 0 0 0 rgba(91,229,155,0)}}
+
+  .banner{margin:11px 0 0;background:var(--gold-soft);border:1px solid #E7D59B;color:#6A5210;
+    border-radius:13px;padding:8px 11px;font-size:11px;line-height:1.65;font-weight:500;display:flex;gap:7px}
+  .banner .tag{flex:0 0 auto;background:var(--gold);color:#fff;font-size:9.5px;font-weight:800;
+    padding:2px 7px;border-radius:999px;height:17px;line-height:13px;margin-top:1px}
+
+  .grid{display:grid;gap:10px;margin-top:10px}
+  @media(min-width:900px){.grid{grid-template-columns:1.08fr .92fr;align-items:start}}
+
+  .hero{
+    position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;color:#fff;
+    background:linear-gradient(155deg,#12603A 0%,#0E4A2C 55%,#0A3A22 100%);
+    box-shadow:0 14px 34px rgba(10,58,34,.24);
+  }
+  .hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,39,.28),rgba(201,162,39,0) 70%)}
+  .hero .cap{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#CFE4D8;font-weight:600}
+  .hero .cap i{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);display:inline-block}
+  .hero .cap em{font-style:normal;margin-inline-start:auto;font-size:10.5px;color:#A9C7B7}
+  .big{display:flex;align-items:flex-start;gap:7px;margin-top:3px}
+  .big .num{font-size:clamp(48px,15vw,68px);font-weight:800;line-height:.98;letter-spacing:-1.5px;
+    font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.12)}
+  .big .cur{font-size:15px;font-weight:800;color:var(--gold-bright);margin-top:12px}
+  .since{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:11.5px;color:#DDEBE2;font-weight:600}
+  .since b{color:#fff}
+  .since .pill{background:rgba(91,229,155,.16);border:1px solid rgba(91,229,155,.4);color:#8CF0B9;
+    padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
+  .sync{display:flex;align-items:center;gap:7px;margin-top:13px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:6px 9px;font-size:10.5px;color:#CFE4D8;font-weight:600}
+  .sync .ring{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.25);
+    border-top-color:var(--gold-bright);animation:spin 1s linear infinite;flex:0 0 12px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sync button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.14);color:#fff;font-family:inherit;
+    font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+  .sync button:active{transform:scale(.97)}
+
+  .boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;
+    box-shadow:0 6px 18px rgba(22,36,28,.05)}
+  .box .k{font-size:10.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+  .box .k i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+  .box .v{font-size:27px;font-weight:800;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.05}
+  .box .v small{font-size:11px;font-weight:700;color:var(--gold);margin-inline-start:2px}
+  .box .s{font-size:9.5px;color:#98A49C;font-weight:600;margin-top:2px}
+
+  .store{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;
+    box-shadow:0 6px 18px rgba(22,36,28,.05)}
+  .store .h{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--muted)}
+  .store .row{display:flex;align-items:center;gap:9px;margin-top:9px}
+  .store .av{width:30px;height:30px;border-radius:9px;background:var(--green-soft);display:grid;place-items:center;flex:0 0 30px}
+  .store .av i{width:8px;height:8px;border-radius:50%;background:#2BB673;display:block}
+  .store .nm{font-size:12.5px;font-weight:800}
+  .store .sub{font-size:10px;color:var(--muted);font-weight:600}
+  .store .amt{margin-inline-start:auto;text-align:left}
+  .store .amt b{display:block;font-size:14px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+  .store .amt span{font-size:9.5px;color:var(--muted);font-weight:600}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;
+    box-shadow:0 6px 18px rgba(22,36,28,.05)}
+  .panel + .panel{margin-top:10px}
+  .panel h2{margin:0;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .panel h2 i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+  .panel h2 .badge{margin-inline-start:auto;font-size:9px;font-weight:800;color:#2C5B43;background:var(--green-soft);
+    padding:2px 7px;border-radius:999px}
+  .panel .sub{font-size:9.8px;color:var(--muted);font-weight:600;margin:3px 0 7px;line-height:1.6}
+  canvas#minute{width:100%;height:82px;display:block}
+  .empty-note{font-size:9.5px;color:#8C9A91;font-weight:600;margin-top:5px;line-height:1.6}
+
+  .bars{display:flex;align-items:flex-end;gap:5px;height:74px;margin-top:6px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+  .bar .v{font-size:8.5px;font-weight:700;color:var(--muted)}
+  .bar .stick{width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#1B7A4B,#14683F);min-height:5px}
+  .bar.today .stick{background:linear-gradient(180deg,var(--gold-bright),var(--gold))}
+  .bar .l{font-size:8.5px;color:var(--muted);font-weight:700}
+
+  .globe{position:relative;width:86px;height:86px;margin:2px auto 8px;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#1E7B4D,#0E4A2C 62%,#08301C 100%);
+    box-shadow:inset -6px -8px 18px rgba(0,0,0,.35),0 6px 16px rgba(10,58,34,.25);overflow:hidden}
+  .globe:before,.globe:after{content:"";position:absolute;inset:0;border-radius:50%;
+    border:1px solid rgba(201,162,39,.45)}
+  .globe:before{transform:rotate(24deg) scaleX(.55)}
+  .globe:after{transform:rotate(-24deg) scaleX(.55)}
+  .globe .m{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+    animation:spin 14s linear infinite}
+  .globe .m:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+  .areas{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+  .area{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700}
+  .area .nm{flex:0 0 96px;color:#3D4E45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .area .track{flex:1;height:6px;border-radius:99px;background:var(--cream2);overflow:hidden}
+  .area .fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),#2BB673)}
+  .area .n{flex:0 0 26px;text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .feed-head{display:flex;align-items:center;gap:8px;margin:14px 2px 7px}
+  .feed-head h2{margin:0;font-size:13px;font-weight:800}
+  .feed-head span{margin-inline-start:auto;font-size:9.5px;color:var(--muted);font-weight:600;text-align:left}
+  ul.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  li.sale{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 12px;
+    display:flex;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(22,36,28,.04)}
+  li.sale.new{animation:pop .55s cubic-bezier(.2,.9,.25,1.2) both;border-color:#E2C663;
+    box-shadow:0 8px 20px rgba(201,162,39,.26)}
+  @keyframes pop{0%{opacity:0;transform:translateY(-12px) scale(.98)}100%{opacity:1;transform:none}}
+  .sale .right{flex:1;min-width:0}
+  .sale .row1{display:flex;align-items:center;gap:6px}
+  .sale .amt{font-size:18.5px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+  .sale .amt small{font-size:10px;font-weight:700;color:var(--gold)}
+  .sale .new-chip{font-size:9px;font-weight:800;color:#fff;background:var(--gold);padding:1px 6px;border-radius:999px}
+  .sale .items{font-size:11px;color:#4A5A50;margin-top:1px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sale .meta{font-size:9.5px;color:#98A49C;margin-top:2px;font-weight:600}
+  .sale .time{flex:0 0 auto;text-align:center;background:var(--cream2);border-radius:10px;padding:5px 8px;min-width:56px}
+  .sale .time b{display:block;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .sale .time span{display:block;font-size:8.5px;color:var(--muted);font-weight:600;margin-top:1px}
+  .sale .time.live{background:var(--green-soft)}
+  .sale .time.live b{color:var(--green)}
+
+  .install{
+    width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--gold-soft);border:1px solid #E2C663;color:#6B5311;font-family:inherit;
+    font-size:12px;font-weight:800;padding:11px 14px;border-radius:14px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(201,162,39,.18);
+  }
+  .install:active{transform:scale(.99)}
+  .install .ic{
+    width:20px;height:20px;border-radius:6px;background:var(--green);color:#fff;display:grid;place-items:center;
+    font-size:12px;line-height:1;
+  }
+  .sheet{position:fixed;inset:0;z-index:80;background:rgba(10,58,34,.45);display:flex;align-items:flex-end}
+  .sheet[hidden]{display:none}
+  .sheet .box{
+    width:100%;max-width:540px;margin:0 auto;background:var(--cream);border-radius:20px 20px 0 0;
+    padding:16px 16px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.2);
+  }
+  .sheet h3{margin:0 0 8px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .sheet h3 i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  .sheet p{margin:0 0 8px;font-size:12px;line-height:1.8;color:#3D4E45;font-weight:600}
+  .sheet ol{margin:0 0 10px;padding-inline-start:18px;font-size:12px;line-height:1.9;color:#3D4E45;font-weight:600}
+  .sheet button{
+    width:100%;border:0;background:var(--green);color:#fff;font-family:inherit;font-size:13px;font-weight:800;
+    padding:12px;border-radius:13px;cursor:pointer;
+  }
+  .float{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--green);color:#fff;
+    font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(20,104,63,.35);
+    opacity:0;pointer-events:none;z-index:60}
+  .float.go{animation:rise 2.2s ease forwards}
+  @keyframes rise{0%{opacity:0;transform:translate(-50%,14px) scale(.9)}18%{opacity:1;transform:translate(-50%,0) scale(1)}
+    75%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+
+  .how{margin-top:16px}
+  .how h2{font-size:13px;font-weight:800;margin:0 2px 7px}
+  .how .card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px;margin-bottom:7px}
+  .how .card b{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}
+  .how .card b em{font-style:normal;flex:0 0 19px;width:19px;height:19px;border-radius:6px;background:var(--green-soft);
+    color:var(--green);font-size:10.5px;display:grid;place-items:center;font-weight:800}
+  .how .card p{margin:4px 0 0;font-size:11px;line-height:1.75;color:#4E5D54;font-weight:500}
+  .how .warn{border-color:#E7D59B;background:#FFFCF2}
+  .how .warn b em{background:var(--gold-soft);color:#8A6D14}
+  .phase{display:flex;gap:7px;margin-top:9px}
+  .phase div{flex:1;background:var(--green);color:#fff;border-radius:13px;padding:9px 10px}
+  .phase div.two{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .phase small{display:block;font-size:9px;opacity:.82;font-weight:700;margin-bottom:1px}
+  .phase strong{display:block;font-size:11px;font-weight:800;line-height:1.5}
+  footer{margin-top:16px;text-align:center;font-size:9.5px;color:#98A49C;font-weight:600;line-height:1.8}
+  footer b{color:var(--green)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" stroke="#C9A227" stroke-width="1.4"/>
+        <path d="M12 7.5c2.2 0 3.6 1.4 3.6 3.2 0 2.3-2 3.6-3.6 5-1.6-1.4-3.6-2.7-3.6-5C8.4 8.9 9.8 7.5 12 7.5Z" fill="#FBF7EC"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <b>جوز ولوز</b>
+      <span>لوحة المبيعات اللايف</span>
+    </div>
+    <div class="live"><i class="dot"></i> مباشر</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="banner">
+    <span class="tag">قراءة حقيقية</span>
+    <span>كل رقم هنا مقروء من شيت <b>«Goz &amp; Loz Products»</b> — تبويب Orders، قراءة بس. آخر قراءة: <b id="snap">—</b> · <b id="mode">جارٍ الاتصال…</b></span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <section class="hero">
+        <div class="cap"><i></i> مبيعات النهاردة <em id="todayLabel"></em></div>
+        <div class="big">
+          <span class="num" id="total">0</span>
+          <span class="cur">ج.م</span>
+        </div>
+        <div class="since" id="since">
+          <span class="pill">آخر أوردر</span>
+          <span>—</span>
+        </div>
+        <div class="sync">
+          <i class="ring"></i>
+          <span>بيقرأ الملف كل <b id="pollS">3</b> ثانية · آخر تحديث قبل <b id="ago">0</b> ث</span>
+          <button id="refresh" type="button">تحديث</button>
+        </div>
+      </section>
+
+      <button id="installBtn" class="install" type="button">
+        <span class="ic">⤓</span> ثبّت «جوز ولوز» على الشاشة
+      </button>
+
+      <div class="boxes">
+        <div class="box">
+          <div class="k"><i></i> الأوردرات النهاردة</div>
+          <div class="v" id="orders">0</div>
+          <div class="s">أوردر مسجّل في الشيت</div>
+        </div>
+        <div class="box">
+          <div class="k"><i></i> متوسط الفاتورة</div>
+          <div class="v" id="avg">0<small>ج.م</small></div>
+          <div class="s">إجمالي ÷ عدد الأوردرات</div>
+        </div>
+      </div>
+
+      <section class="store">
+        <div class="h"><i class="dot" style="background:#2BB673"></i> المحل</div>
+        <div class="row">
+          <div class="av"><i></i></div>
+          <div>
+            <div class="nm">جوز ولوز للعطارة</div>
+            <div class="sub">الموقع القديم · أوردرات الشيت</div>
+          </div>
+          <div class="amt">
+            <b id="storeTotal">0</b>
+            <span><span id="storeCount">0</span> أوردر النهاردة</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="feed-head">
+        <h2>آخر ١٠ بيوعات</h2>
+        <span>الشيت بيسجّل التاريخ بس — الساعة مش متسجّلة</span>
+      </div>
+      <ul class="feed" id="feed"></ul>
+    </div>
+
+    <div>
+      <section class="panel">
+        <h2><i></i> مناطق التوصيل <span class="badge" id="allOrders">—</span></h2>
+        <div class="sub">عدد الأوردرات في كل منطقة (كل الفترة المسجّلة في الشيت)</div>
+        <div class="globe"><div class="m"></div></div>
+        <div class="areas" id="areas"></div>
+      </section>
+
+      <section class="panel">
+        <h2><i></i> المبيعات في آخر دقيقة <span class="badge" id="minuteSum">0 ج.م</span></h2>
+        <div class="sub">المؤشر ده بيتحرك لما أوردر جديد يظهر للصفحة وهي مفتوحة</div>
+        <canvas id="minute"></canvas>
+        <div class="empty-note" id="minuteNote">مفيش أوردر جديد ظهر من ساعة ما الصفحة فتحت.</div>
+      </section>
+
+      <section class="panel">
+        <h2><i></i> آخر ٧ أيام فيها مبيعات</h2>
+        <div class="sub">من نفس تبويب الأوردرات — الأيام اللي مافيهاش أوردرات مش محسوبة</div>
+        <div class="bars" id="bars"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="how">
+    <h2>إزاي ده يبقى حقيقي ١٠٠٪؟</h2>
+
+    <div class="card">
+      <b><em>١</em> الصفحة بتقرأ الشيت</b>
+      <p>الأرقام فوق مش مولّدة — دي أوردراتك اللي في تبويب Orders، بتتقرأ من مشروع Apps Script جديد (مشروع مستقل، مش بتاع موقع الأوردرات). الصفحة بتسأله كل ٣٠ ثانية، ولو لقيت أوردر جديد بتظهره على طول. الشيت بيتقري بس، مفيش أي كتابة فيه.</p>
+    </div>
+
+    <div class="card warn">
+      <b><em>٢</em> كل ثانية؟ مش ممكن</b>
+      <p>جوجل بيحدد عدد القراءات في الدقيقة، والشيت نفسه بطيء في الرد. أسرع حاجة معقولة: <b>كل ٣٠ ثانية</b> — البيعة تظهر في خلال ٣٠ ثانية بالكتير.</p>
+    </div>
+
+    <div class="card warn">
+      <b><em>٣</em> الساعة والدقيقة</b>
+      <p>شيتك بيسجّل <b>تاريخ</b> الأوردر بس من غير ساعة. عشان كده المشروع الجديد بيسجّل «وقت الرصد»: أول لحظة شاف فيها الأوردر — دقيقة أو أقل من وقت البيعة الحقيقي. الوقت الحقيقي بالثانية محتاج سطر في مسار الأوردر نفسه، وده مش لامسناه.</p>
+    </div>
+
+    <div class="card">
+      <b><em>٤</em> الظهور الفوري</b>
+      <p>Apps Script يشتغل أول ما الأوردر يتكتب ويبعت الحدث للصفحة فورًا، بدل ما الصفحة تسأل — البيعة تظهر في أقل من ثانية، وتقدر كمان تطلع صوت أو إشعار على الموبايل.</p>
+    </div>
+
+    <div class="phase">
+      <div><small>المرحلة ١ — نهار واحد</small><strong>قراءة من الشيت + تحديث كل ٣٠ ثانية</strong></div>
+      <div class="two"><small>المرحلة ٢ — بعدها</small><strong>Apps Script يبعت الحدث → ظهور فوري</strong></div>
+    </div>
+  </section>
+
+  <footer>
+    قراءة بس من شيت <b>Goz &amp; Loz Products</b> · من غير أي تعديل<br>
+    جوز ولوز للعطارة · <span id="footDate"></span>
+  </footer>
+</div>
+
+<div class="float" id="float"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="box">
+    <h3><i></i> تثبيت التطبيق</h3>
+    <div id="sheetBody"></div>
+    <button id="sheetClose" type="button">تمام</button>
+  </div>
+</div>
+
+<script>
+const FAST = 3, MID = 10, SLOW = 30;
+let POLL_SECONDS = FAST;
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycby0Pf3x073Pk_Qle3WAm724CASkRT52IRz0IA82x5AXrV4It9s8koBm2N3K89FRcW4m/exec';
+const $ = (id) => document.getElementById(id);
+const money = (n) => Math.round(n).toLocaleString('en-US');
+const pad = (n) => String(n).padStart(2, '0');
+const clock = (d) => { let h = d.getHours(); const m = pad(d.getMinutes()); const ap = h < 12 ? 'ص' : 'م';
+  let hh = h % 12; if (hh === 0) hh = 12; return hh + ':' + m + ' ' + ap; };
+
+let DATA = null, lastCode = null, ago = 0, booted = false;
+let buckets = new Array(60).fill(0);
+let shownTotal = null;
+
+function render(data){
+  const isFirst = !booted;
+
+  animateTotal(data.todayTotal);
+  $('todayLabel').textContent = data.today;
+  $('orders').textContent = data.todayCount;
+  $('avg').innerHTML = (data.todayCount ? money(data.todayTotal / data.todayCount) : 0) + '<small>ج.م</small>';
+  $('storeTotal').textContent = money(data.todayTotal) + ' ج.م';
+  $('storeCount').textContent = data.todayCount;
+  $('allOrders').textContent = data.allOrders + ' أوردر';
+
+  const lo = data.lastOrder;
+  const loAt = atDate(lo.at);
+  $('since').innerHTML = '<span class="pill">آخر أوردر</span>' +
+    '<span><b>+' + money(lo.total) + ' ج.م</b> · ' + lo.code + ' · ' + lo.area +
+    (loAt ? ' · ' + clock(loAt) : '') + '</span>';
+
+  const maxA = Math.max.apply(null, data.areas.map(a => a.n).concat([1]));
+  $('areas').innerHTML = data.areas.map(a =>
+    '<div class="area"><span class="nm">' + a.a + '</span>' +
+    '<span class="track"><span class="fill" style="width:' + Math.round(a.n / maxA * 100) + '%"></span></span>' +
+    '<span class="n">' + a.n + '</span></div>').join('');
+
+  const maxD = Math.max.apply(null, data.days.map(d => d.v).concat([1]));
+  $('bars').innerHTML = data.days.map(d => {
+    const h = Math.max(5, Math.round(d.v / maxD * 56));
+    const today = d.d === data.today.slice(0, 5);
+    return '<div class="bar' + (today ? ' today' : '') + '">' +
+      '<div class="v">' + money(d.v) + '</div>' +
+      '<div class="stick" style="height:' + h + 'px"></div>' +
+      '<div class="l">' + d.d + '</div></div>';
+  }).join('');
+
+  const feed = $('feed');
+  const isNew = !isFirst && data.feed.length > 0 && data.feed[0].code !== lastCode;
+  const stamp = isNew ? new Date() : null;
+  feed.innerHTML = data.feed.slice(0, 10).map(function(s, i){
+    const fresh = isNew && i === 0;
+    return '<li class="sale' + (fresh ? ' new' : '') + '">' + saleHTML(s, fresh, fresh ? stamp : null) + '</li>';
+  }).join('');
+
+  if (isNew){
+    const s = data.feed[0];
+    buckets[59] += s.total;
+    announce(s.total);
+    $('minuteNote').textContent = 'وصل أوردر جديد: ' + s.code + ' — ' + money(s.total) + ' ج.م.';
+  }
+
+  if (data.feed.length) lastCode = data.feed[0].code;
+  booted = true;
+  const readAt = data.readAt || data.snapshotAt || '';
+  $('footDate').textContent = 'آخر قراءة من الشيت: ' + readAt;
+  $('snap').textContent = readAt;
+  drawMinute();
+}
+
+function atDate(v){
+  if (!v) return null;
+  const d = new Date(String(v).replace(' ', 'T'));
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function saleHTML(s, isNew, at){
+  const stamp = at || atDate(s.at);
+  const t = stamp
+    ? '<div class="time live"><b>' + clock(stamp) + '</b><span>وقت الرصد</span></div>'
+    : '<div class="time"><b>' + s.d.slice(0, 5) + '</b><span>تاريخ الأوردر</span></div>';
+  return '<div class="right">' +
+      '<div class="row1"><span class="amt">' + money(s.total) + ' <small>ج.م</small></span>' +
+      (isNew ? '<span class="new-chip">جديد</span>' : '') + '</div>' +
+      '<div class="items">' + s.items.join(' · ') + '</div>' +
+      '<div class="meta">' + s.code + ' · ' + s.area + ' · ' + s.pay + '</div>' +
+    '</div>' + t;
+}
+
+function animateTotal(to){
+  const el = $('total');
+  const from = shownTotal === null ? 0 : shownTotal;
+  shownTotal = to;
+  const t0 = performance.now(), dur = 650;
+  (function step(t){
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = money(from + (to - from) * e);
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+function announce(amount){
+  const f = $('float');
+  f.textContent = '+' + money(amount) + ' ج.م';
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+
+function drawMinute(){
+  const c = $('minute');
+  if (!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth || 300, h = 82;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)){
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#EFE7D5'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, h - 12); ctx.lineTo(w, h - 12); ctx.stroke();
+
+  const max = Math.max.apply(null, buckets.concat([100]));
+  const padY = 8, usable = h - 12 - padY;
+  const pts = buckets.map((v, i) => ({ x: (i / 59) * w, y: h - 12 - (v / max) * usable }));
+
+  const g = ctx.createLinearGradient(0, padY, 0, h);
+  g.addColorStop(0, 'rgba(20,104,63,.30)');
+  g.addColorStop(1, 'rgba(20,104,63,0)');
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, h - 12);
+  pts.forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(w, h - 12);
+  ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
+
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.strokeStyle = '#14683F'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+
+  const last = pts[pts.length - 1];
+  ctx.beginPath(); ctx.arc(last.x - 1, last.y, 3, 0, Math.PI * 2);
+  ctx.fillStyle = '#C9A227'; ctx.fill();
+
+  const sum = buckets.reduce((a, b) => a + b, 0);
+  $('minuteSum').textContent = money(sum) + ' ج.م';
+}
+
+function jsonp(url){
+  return new Promise(function(resolve, reject){
+    var name = 'glcb_' + Date.now() + Math.floor(Math.random() * 1000);
+    var s = document.createElement('script');
+    var done = false;
+    var timer = setTimeout(function(){ if (!done){ cleanup(); reject(new Error('timeout')); } }, 15000);
+    function cleanup(){ done = true; clearTimeout(timer); try{ delete window[name]; }catch(e){ window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function(d){ cleanup(); resolve(d); };
+    s.onerror = function(){ if (!done){ cleanup(); reject(new Error('jsonp error')); } };
+    s.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + name + '&t=' + Date.now();
+    document.head.appendChild(s);
+  });
+}
+
+function setMode(live){
+  var el = $('mode');
+  if (!el) return;
+  el.textContent = live ? 'متصل بالشيت مباشرة' : 'قراءة من ملف محفوظ';
+  el.style.background = live ? 'rgba(91,229,155,.16)' : 'rgba(201,162,39,.18)';
+  el.style.color = live ? '#8CF0B9' : '#F3D98A';
+  el.style.borderColor = live ? 'rgba(91,229,155,.4)' : 'rgba(201,162,39,.45)';
+}
+
+let inFlight = 0;
+function setInterval_(n){
+  POLL_SECONDS = n;
+  $('pollS').textContent = n;
+}
+
+async function load(){
+  if (inFlight >= 2) return;
+  inFlight++;
+  try{
+    var j = await jsonp(ENDPOINT);
+    DATA = j; setMode(true); render(j);
+    ago = 0; $('ago').textContent = 0;
+    setInterval_(FAST);
+  }catch(e){
+    setInterval_(POLL_SECONDS === FAST ? MID : SLOW);
+    $('minuteNote').textContent = 'الاتصال بطيء — هنحاول تاني كل ' + POLL_SECONDS + ' ثانية.';
+    try{
+      const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+      const j = await r.json();
+      DATA = j; setMode(false); render(j);
+      ago = 0; $('ago').textContent = 0;
+    }catch(e2){
+      setInterval_(SLOW);
+      $('minuteNote').textContent = 'تعذّر قراءة البيانات — جرّب تحديث الصفحة.';
+    }
+  }
+  inFlight--;
+}
+
+function tick(){
+  if (document.hidden) return;
+  ago++; $('ago').textContent = ago;
+  buckets.shift(); buckets.push(0);
+  drawMinute();
+  if (ago >= POLL_SECONDS) load();
+}
+
+setInterval_(FAST);
+load();
+setInterval(tick, 1000);
+$('refresh').addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+/* ---------- PWA: service worker + install ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function () { window.__glSW = true; }).catch(function () {});
+  });
+}
+
+(function () {
+  var btn = $('installBtn'), sheet = $('sheet'), body = $('sheetBody'), closeBtn = $('sheetClose');
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var deferred = null;
+
+  function hideBtn(){ btn.hidden = true; }
+  function openSheet(html){ body.innerHTML = html; sheet.hidden = false; }
+  function closeSheet(){ sheet.hidden = true; }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    window.__glInstallable = true;
+  });
+  window.addEventListener('appinstalled', hideBtn);
+  closeBtn.addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+
+  if (standalone) hideBtn();
+
+  btn.addEventListener('click', async function () {
+    if (deferred) {
+      var d = deferred;
+      deferred = null;
+      try {
+        d.prompt();
+        var choice = await d.userChoice;
+        if (choice && choice.outcome === 'accepted') return;
+      } catch (e) {}
+    }
+    if (isIOS) {
+      openSheet('<p>من <b>سفاري</b> على الآيفون:</p><ol><li>اضغط زر المشاركة (المربع اللي فيه سهم لفوق) تحت في الشاشة.</li><li>انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>إضافة</b>.</li></ol><p>بعد كده هتلاقي «جوز ولوز» أيقونة على الشاشة زي أي تطبيق.</p>');
+    } else if (isAndroid) {
+      openSheet('<p>من <b>كروم</b> على الأندرويد:</p><ol><li>اضغط النقط التلاتة (⋮) فوق على اليمين.</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>تثبيت</b>.</li></ol>');
+    } else {
+      openSheet('<p>من <b>كروم</b> أو <b>إيدج</b> على الكمبيوتر:</p><ol><li>لو ظهرت أيقونة التثبيت (شكل شاشة صغيرة) جنب العنوان، اضغطها.</li><li>أو من القائمة (⋮) اختار <b>«تثبيت»</b> / <b>«Install Goz &amp; Loz»</b>.</li></ol><p>ولو المتصفح مش بيدعم التثبيت، الموقع بيفتح عادي زي أي صفحة.</p>');
+    }
+  });
+})();
+</script>
+</body>
+</html>
