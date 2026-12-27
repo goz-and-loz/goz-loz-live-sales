@@ -80,6 +80,9 @@
   .since b{color:#fff}
   .since .pill{background:rgba(91,229,155,.16);border:1px solid rgba(91,229,155,.4);color:#8CF0B9;
     padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
+  .since .pill.off{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#E6EFE9}
+  .zero{margin-top:7px;display:inline-block;font-size:11.5px;font-weight:800;color:#F6D98B;
+    background:rgba(201,162,39,.15);border:1px dashed rgba(201,162,39,.55);border-radius:10px;padding:4px 10px}
   .sync{display:flex;align-items:center;gap:7px;margin-top:13px;background:rgba(255,255,255,.09);
     border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:6px 9px;font-size:10.5px;color:#CFE4D8;font-weight:600}
   .sync .ring{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.25);
@@ -90,6 +93,7 @@
   .sync button:active{transform:scale(.97)}
 
   .boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .box.wide{grid-column:1/-1}
   .box{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 13px;
     box-shadow:0 6px 18px rgba(22,36,28,.05)}
   .box .k{font-size:10.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
@@ -250,6 +254,7 @@
           <span class="num" id="total">0</span>
           <span class="cur">ج.م</span>
         </div>
+        <div class="zero" id="zeroNote" hidden>مفيش أوردر لسه النهاردة</div>
         <div class="since" id="since">
           <span class="pill">آخر أوردر</span>
           <span>—</span>
@@ -275,6 +280,11 @@
           <div class="k"><i></i> متوسط الفاتورة</div>
           <div class="v" id="avg">0<small>ج.م</small></div>
           <div class="s">إجمالي ÷ عدد الأوردرات</div>
+        </div>
+        <div class="box wide" id="lastDayBox" hidden>
+          <div class="k"><i></i> آخر يوم مبيعات</div>
+          <div class="v" id="lastDayTotal">0<small>ج.م</small></div>
+          <div class="s" id="lastDaySub">—</div>
         </div>
       </div>
 
@@ -328,12 +338,12 @@
 
     <div class="card">
       <b><em>١</em> الصفحة بتقرأ الشيت</b>
-      <p>الأرقام فوق مش مولّدة — دي أوردراتك اللي في تبويب Orders، بتتقرأ من مشروع Apps Script جديد (مشروع مستقل، مش بتاع موقع الأوردرات). الصفحة بتسأله كل ٣٠ ثانية، ولو لقيت أوردر جديد بتظهره على طول. الشيت بيتقري بس، مفيش أي كتابة فيه.</p>
+      <p>الأرقام فوق مش مولّدة — دي أوردراتك اللي في تبويب Orders، بتتقرأ من مشروع Apps Script جديد (مشروع مستقل، مش بتاع موقع الأوردرات). الصفحة بتسأله كل ٣ ثواني، ولو لقيت أوردر جديد بتظهره على طول. الشيت بيتقري بس، مفيش أي كتابة فيه.</p>
     </div>
 
     <div class="card warn">
       <b><em>٢</em> كل ثانية؟ مش ممكن</b>
-      <p>جوجل بيحدد عدد القراءات في الدقيقة، والشيت نفسه بطيء في الرد. أسرع حاجة معقولة: <b>كل ٣٠ ثانية</b> — البيعة تظهر في خلال ٣٠ ثانية بالكتير.</p>
+      <p>جوجل بيحدد عدد القراءات في الدقيقة، والشيت نفسه بطيء في الرد. عشان كده الصفحة بتسأل <b>كل ٣ ثواني</b>، ولو جوجل ردّت ببطء أو رجّعت خطأ بتهدي لوحدها لـ ١٠ ثواني وبعدها ٣٠، وترجع لـ ٣ أول ما الأمور تتحسن.</p>
     </div>
 
     <div class="card warn">
@@ -387,17 +397,33 @@ function render(data){
 
   animateTotal(data.todayTotal);
   $('todayLabel').textContent = data.today;
+  $('zeroNote').hidden = data.todayCount > 0;
   $('orders').textContent = data.todayCount;
   $('avg').innerHTML = (data.todayCount ? money(data.todayTotal / data.todayCount) : 0) + '<small>ج.م</small>';
   $('storeTotal').textContent = money(data.todayTotal) + ' ج.م';
   $('storeCount').textContent = data.todayCount;
   $('allOrders').textContent = data.allOrders + ' أوردر';
 
+  const ld = data.lastDay;
+  const showLast = !!ld && ld.d !== data.today;
+  $('lastDayBox').hidden = !showLast;
+  if (showLast){
+    $('lastDayTotal').innerHTML = money(ld.total) + '<small>ج.م</small>';
+    $('lastDaySub').textContent = ld.d + ' · ' + ld.count + (ld.count === 1 ? ' أوردر' : ' أوردر');
+  }
+
   const lo = data.lastOrder;
-  const loAt = atDate(lo.at);
-  $('since').innerHTML = '<span class="pill">آخر أوردر</span>' +
-    '<span><b>+' + money(lo.total) + ' ج.م</b> · ' + lo.code + ' · ' + lo.area +
-    (loAt ? ' · ' + clock(loAt) : '') + '</span>';
+  if (lo){
+    const loAt = atDate(lo.at);
+    $('since').innerHTML = data.todayCount > 0
+      ? '<span class="pill">آخر أوردر</span>' +
+        '<span><b>+' + money(lo.total) + ' ج.م</b> · ' + lo.code + ' · ' + lo.area +
+        (loAt ? ' · ' + clock(loAt) : '') + '</span>'
+      : '<span class="pill off">آخر أوردر مسجّل</span>' +
+        '<span>' + lo.d + ' · <b>' + money(lo.total) + ' ج.م</b> · ' + lo.code + '</span>';
+  } else {
+    $('since').innerHTML = '<span class="pill off">مفيش أوردرات مسجّلة</span>';
+  }
 
   const maxA = Math.max.apply(null, data.areas.map(a => a.n).concat([1]));
   $('areas').innerHTML = data.areas.map(a =>
