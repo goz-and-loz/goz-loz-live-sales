@@ -1,8 +1,9 @@
-const CACHE = 'goz-live-v3';
+const CACHE = 'goz-live-v4';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './logo.png',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
