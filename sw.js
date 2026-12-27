@@ -1,4 +1,4 @@
-const CACHE = 'goz-live-v2';
+const CACHE = 'goz-live-v3';
 const SHELL = [
   './',
   './index.html',
